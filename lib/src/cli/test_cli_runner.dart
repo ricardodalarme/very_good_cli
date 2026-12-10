@@ -314,11 +314,11 @@ This command should be run from the root of your ${testType.projectKind} project
             void Function(String)? out,
             void Function(String)? err,
           }) async {
-            await testCache.seed(package, testType);
+            final seeded = await testCache.seed(package, testType);
             try {
               return await testPackage(package, out: out, err: err);
             } finally {
-              await testCache.keep(package, testType);
+              await testCache.keep(package, testType, seeded: seeded);
             }
           },
     );

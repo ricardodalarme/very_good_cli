@@ -36,6 +36,7 @@ const expectedTestUsage = [
       '\n'
       '    --package-concurrency                                    The number of packages tested at the same time, with --workspace or --recursive.\n'
       '                                                             (defaults to "1")\n'
+      '    --experimental-single-run                                Run the tests of every package with a single `flutter test` from the workspace root, with --workspace.\n'
       '    --ignore                                                 Exclude packages from testing, with --workspace or --recursive.\n'
       '    --[no-]optimization                                      Whether to apply optimizations for test performance.\n'
       '                                                             Automatically disabled when --platform is specified.\n'
@@ -96,6 +97,7 @@ abstract class FlutterTestCommand {
     int bundleCount,
     TestReporter reporter,
     int packageConcurrency,
+    bool singleRun,
   });
 }
 
@@ -157,6 +159,7 @@ void main() {
           bundleCount: any(named: 'bundleCount'),
           reporter: any(named: 'reporter'),
           packageConcurrency: any(named: 'packageConcurrency'),
+          singleRun: any(named: 'singleRun'),
         ),
       ).thenAnswer((_) async => [0]);
       when<dynamic>(() => argResults['concurrency']).thenReturn(concurrency);
@@ -164,6 +167,8 @@ void main() {
       when<dynamic>(() => argResults['workspace']).thenReturn(false);
       when<dynamic>(() => argResults['package-concurrency']).thenReturn('1');
       when<dynamic>(() => argResults['ignore']).thenReturn(<String>[]);
+      when<dynamic>(() => argResults['experimental-single-run'])
+          .thenReturn(false);
       when<dynamic>(() => argResults['coverage']).thenReturn(false);
       when<dynamic>(() => argResults['show-uncovered']).thenReturn(false);
       when<dynamic>(() => argResults['update-goldens']).thenReturn(false);
@@ -253,6 +258,7 @@ void main() {
           stderr: logger.err,
           bundleCount: any(named: 'bundleCount'),
           packageConcurrency: any(named: 'packageConcurrency'),
+          singleRun: any(named: 'singleRun'),
         ),
       ).called(1);
     });
@@ -284,6 +290,7 @@ void main() {
           reportOn: any(named: 'reportOn'),
           bundleCount: any(named: 'bundleCount'),
           packageConcurrency: any(named: 'packageConcurrency'),
+          singleRun: any(named: 'singleRun'),
         ),
       );
     });
@@ -308,6 +315,7 @@ void main() {
             stderr: any(named: 'stderr'),
             bundleCount: any(named: 'bundleCount'),
             packageConcurrency: any(named: 'packageConcurrency'),
+            singleRun: any(named: 'singleRun'),
           ),
         ).thenAnswer(
           (_) async => [ExitCode.success.code, ExitCode.unavailable.code],
@@ -336,6 +344,7 @@ void main() {
             stderr: any(named: 'stderr'),
             bundleCount: any(named: 'bundleCount'),
             packageConcurrency: any(named: 'packageConcurrency'),
+            singleRun: any(named: 'singleRun'),
           ),
         ).thenThrow(exception);
         final result = await testCommand.run();
@@ -350,6 +359,7 @@ void main() {
             stderr: logger.err,
             bundleCount: any(named: 'bundleCount'),
             packageConcurrency: any(named: 'packageConcurrency'),
+            singleRun: any(named: 'singleRun'),
           ),
         ).called(1);
         verify(() => logger.err('$exception')).called(1);
@@ -377,6 +387,7 @@ void main() {
               stderr: any(named: 'stderr'),
               bundleCount: any(named: 'bundleCount'),
               packageConcurrency: any(named: 'packageConcurrency'),
+              singleRun: any(named: 'singleRun'),
             ),
           ).thenThrow(exception);
 
@@ -404,6 +415,7 @@ void main() {
             stderr: logger.err,
             bundleCount: any(named: 'bundleCount'),
             packageConcurrency: any(named: 'packageConcurrency'),
+            singleRun: any(named: 'singleRun'),
           ),
         ).called(1);
       });
@@ -426,6 +438,7 @@ void main() {
             stderr: logger.err,
             bundleCount: any(named: 'bundleCount'),
             packageConcurrency: any(named: 'packageConcurrency'),
+            singleRun: any(named: 'singleRun'),
           ),
         ).called(1);
       });
@@ -443,6 +456,7 @@ void main() {
             stdout: logger.write,
             stderr: logger.err,
             packageConcurrency: 1,
+            singleRun: any(named: 'singleRun'),
             bundleCount: any(named: 'bundleCount'),
           ),
         ).called(1);
@@ -461,6 +475,7 @@ void main() {
             stdout: logger.write,
             stderr: logger.err,
             packageConcurrency: 3,
+            singleRun: any(named: 'singleRun'),
             bundleCount: any(named: 'bundleCount'),
             reporter: any(named: 'reporter'),
           ),
@@ -511,6 +526,7 @@ void main() {
             stderr: logger.err,
             bundleCount: any(named: 'bundleCount'),
             packageConcurrency: any(named: 'packageConcurrency'),
+            singleRun: any(named: 'singleRun'),
           ),
         ).called(1);
       });
@@ -529,6 +545,7 @@ void main() {
             stderr: logger.err,
             bundleCount: any(named: 'bundleCount'),
             packageConcurrency: any(named: 'packageConcurrency'),
+            singleRun: any(named: 'singleRun'),
           ),
         ).called(1);
       });
@@ -546,6 +563,7 @@ void main() {
             stderr: logger.err,
             bundleCount: any(named: 'bundleCount'),
             packageConcurrency: any(named: 'packageConcurrency'),
+            singleRun: any(named: 'singleRun'),
           ),
         ).called(1);
       });
@@ -563,6 +581,7 @@ void main() {
             stderr: logger.err,
             bundleCount: any(named: 'bundleCount'),
             packageConcurrency: any(named: 'packageConcurrency'),
+            singleRun: any(named: 'singleRun'),
           ),
         ).called(1);
       });
@@ -581,6 +600,7 @@ void main() {
             stderr: logger.err,
             bundleCount: any(named: 'bundleCount'),
             packageConcurrency: any(named: 'packageConcurrency'),
+            singleRun: any(named: 'singleRun'),
           ),
         ).called(1);
       });
@@ -603,6 +623,7 @@ void main() {
             stderr: logger.err,
             bundleCount: any(named: 'bundleCount'),
             packageConcurrency: any(named: 'packageConcurrency'),
+            singleRun: any(named: 'singleRun'),
           ),
         ).called(1);
       });
@@ -625,6 +646,7 @@ void main() {
             stderr: logger.err,
             bundleCount: any(named: 'bundleCount'),
             packageConcurrency: any(named: 'packageConcurrency'),
+            singleRun: any(named: 'singleRun'),
           ),
         ).called(1);
       });
@@ -647,6 +669,7 @@ void main() {
             stderr: logger.err,
             bundleCount: any(named: 'bundleCount'),
             packageConcurrency: any(named: 'packageConcurrency'),
+            singleRun: any(named: 'singleRun'),
           ),
         ).called(1);
       });
@@ -669,6 +692,7 @@ void main() {
               stderr: logger.err,
               bundleCount: any(named: 'bundleCount'),
               packageConcurrency: any(named: 'packageConcurrency'),
+              singleRun: any(named: 'singleRun'),
             ),
           ).called(1);
         },
@@ -693,6 +717,7 @@ void main() {
               stderr: logger.err,
               bundleCount: any(named: 'bundleCount'),
               packageConcurrency: any(named: 'packageConcurrency'),
+              singleRun: any(named: 'singleRun'),
             ),
           ).called(1);
         },
@@ -712,6 +737,7 @@ void main() {
             stderr: logger.err,
             bundleCount: any(named: 'bundleCount'),
             packageConcurrency: any(named: 'packageConcurrency'),
+            singleRun: any(named: 'singleRun'),
           ),
         ).called(1);
       });
@@ -730,6 +756,7 @@ void main() {
             stderr: logger.err,
             bundleCount: any(named: 'bundleCount'),
             packageConcurrency: any(named: 'packageConcurrency'),
+            singleRun: any(named: 'singleRun'),
           ),
         ).called(1);
       });
@@ -753,6 +780,7 @@ void main() {
             stderr: logger.err,
             bundleCount: any(named: 'bundleCount'),
             packageConcurrency: any(named: 'packageConcurrency'),
+            singleRun: any(named: 'singleRun'),
           ),
         ).called(1);
       });
@@ -776,6 +804,7 @@ void main() {
             stderr: logger.err,
             bundleCount: any(named: 'bundleCount'),
             packageConcurrency: any(named: 'packageConcurrency'),
+            singleRun: any(named: 'singleRun'),
           ),
         ).called(1);
       });
@@ -795,6 +824,7 @@ void main() {
             forceAnsi: true,
             bundleCount: any(named: 'bundleCount'),
             packageConcurrency: any(named: 'packageConcurrency'),
+            singleRun: any(named: 'singleRun'),
           ),
         ).called(1);
       });
@@ -819,6 +849,7 @@ void main() {
               stderr: logger.err,
               bundleCount: any(named: 'bundleCount'),
               packageConcurrency: any(named: 'packageConcurrency'),
+              singleRun: any(named: 'singleRun'),
             ),
           ).called(1);
         },
@@ -856,6 +887,7 @@ void main() {
             stderr: logger.err,
             bundleCount: any(named: 'bundleCount'),
             packageConcurrency: any(named: 'packageConcurrency'),
+            singleRun: any(named: 'singleRun'),
           ),
         ).called(1);
       });
@@ -881,6 +913,7 @@ void main() {
               stderr: logger.err,
               bundleCount: any(named: 'bundleCount'),
               packageConcurrency: any(named: 'packageConcurrency'),
+              singleRun: any(named: 'singleRun'),
             ),
           ).called(1);
         },
@@ -900,6 +933,7 @@ void main() {
             stderr: logger.err,
             bundleCount: any(named: 'bundleCount'),
             packageConcurrency: any(named: 'packageConcurrency'),
+            singleRun: any(named: 'singleRun'),
           ),
         ).called(1);
       });
@@ -918,6 +952,7 @@ void main() {
             stderr: logger.err,
             bundleCount: any(named: 'bundleCount'),
             packageConcurrency: any(named: 'packageConcurrency'),
+            singleRun: any(named: 'singleRun'),
           ),
         ).called(1);
       });
@@ -936,6 +971,7 @@ void main() {
             stderr: logger.err,
             bundleCount: any(named: 'bundleCount'),
             packageConcurrency: any(named: 'packageConcurrency'),
+            singleRun: any(named: 'singleRun'),
           ),
         ).called(1);
       });
@@ -960,6 +996,7 @@ void main() {
               stderr: logger.err,
               bundleCount: any(named: 'bundleCount'),
               packageConcurrency: any(named: 'packageConcurrency'),
+              singleRun: any(named: 'singleRun'),
             ),
           ).called(1);
         },
@@ -982,6 +1019,7 @@ void main() {
             stderr: logger.err,
             bundleCount: any(named: 'bundleCount'),
             packageConcurrency: any(named: 'packageConcurrency'),
+            singleRun: any(named: 'singleRun'),
           ),
         ).called(1);
       });
@@ -1003,6 +1041,7 @@ void main() {
             stderr: logger.err,
             bundleCount: any(named: 'bundleCount'),
             packageConcurrency: any(named: 'packageConcurrency'),
+            singleRun: any(named: 'singleRun'),
           ),
         ).called(1);
       });
@@ -1025,6 +1064,7 @@ void main() {
               stderr: logger.err,
               bundleCount: any(named: 'bundleCount'),
               packageConcurrency: any(named: 'packageConcurrency'),
+              singleRun: any(named: 'singleRun'),
             ),
           ).called(1);
         },
@@ -1052,6 +1092,7 @@ void main() {
             stderr: any(named: 'stderr'),
             bundleCount: any(named: 'bundleCount'),
             packageConcurrency: any(named: 'packageConcurrency'),
+            singleRun: any(named: 'singleRun'),
           ),
         ).thenThrow(exception);
         final result = await testCommand.run();
@@ -1068,6 +1109,7 @@ void main() {
             stderr: logger.err,
             bundleCount: any(named: 'bundleCount'),
             packageConcurrency: any(named: 'packageConcurrency'),
+            singleRun: any(named: 'singleRun'),
           ),
         ).called(1);
         verify(
@@ -1105,6 +1147,7 @@ void main() {
             stderr: any(named: 'stderr'),
             bundleCount: any(named: 'bundleCount'),
             packageConcurrency: any(named: 'packageConcurrency'),
+            singleRun: any(named: 'singleRun'),
           ),
         ).thenThrow(exception);
         final result = await testCommand.run();
@@ -1144,6 +1187,7 @@ void main() {
               stderr: any(named: 'stderr'),
               bundleCount: any(named: 'bundleCount'),
               packageConcurrency: any(named: 'packageConcurrency'),
+              singleRun: any(named: 'singleRun'),
             ),
           ).thenThrow(exception);
           final result = await testCommand.run();
@@ -1160,6 +1204,7 @@ void main() {
               stderr: logger.err,
               bundleCount: any(named: 'bundleCount'),
               packageConcurrency: any(named: 'packageConcurrency'),
+              singleRun: any(named: 'singleRun'),
             ),
           ).called(1);
           verify(
@@ -1190,6 +1235,7 @@ void main() {
               stderr: logger.err,
               bundleCount: any(named: 'bundleCount'),
               packageConcurrency: any(named: 'packageConcurrency'),
+              singleRun: any(named: 'singleRun'),
             ),
           ).called(1);
         },
@@ -1214,6 +1260,7 @@ void main() {
             stderr: logger.err,
             bundleCount: any(named: 'bundleCount'),
             packageConcurrency: any(named: 'packageConcurrency'),
+            singleRun: any(named: 'singleRun'),
           ),
         ).called(1);
       });
@@ -1236,6 +1283,7 @@ void main() {
               stderr: logger.err,
               bundleCount: any(named: 'bundleCount'),
               packageConcurrency: any(named: 'packageConcurrency'),
+              singleRun: any(named: 'singleRun'),
             ),
           ).called(1);
         },
@@ -1262,6 +1310,7 @@ void main() {
               reportOn: ['routes'],
               bundleCount: any(named: 'bundleCount'),
               packageConcurrency: any(named: 'packageConcurrency'),
+              singleRun: any(named: 'singleRun'),
             ),
           ).called(1);
         },
@@ -1288,6 +1337,7 @@ void main() {
               reportOn: ['lib', 'test'],
               bundleCount: any(named: 'bundleCount'),
               packageConcurrency: any(named: 'packageConcurrency'),
+              singleRun: any(named: 'singleRun'),
             ),
           ).called(1);
         },
@@ -1314,6 +1364,7 @@ void main() {
               reportOn: ['lib', 'test'],
               bundleCount: any(named: 'bundleCount'),
               packageConcurrency: any(named: 'packageConcurrency'),
+              singleRun: any(named: 'singleRun'),
             ),
           ).called(1);
         },
@@ -1344,6 +1395,7 @@ void main() {
             stderr: logger.err,
             bundleCount: any(named: 'bundleCount'),
             packageConcurrency: any(named: 'packageConcurrency'),
+            singleRun: any(named: 'singleRun'),
           ),
         ).called(1);
       });
@@ -1362,6 +1414,7 @@ void main() {
             stderr: logger.err,
             bundleCount: any(named: 'bundleCount'),
             packageConcurrency: any(named: 'packageConcurrency'),
+            singleRun: any(named: 'singleRun'),
           ),
         ).called(1);
       });
@@ -1384,6 +1437,7 @@ void main() {
             totalShards: any(named: 'totalShards'),
             bundleCount: any(named: 'bundleCount'),
             packageConcurrency: any(named: 'packageConcurrency'),
+            singleRun: any(named: 'singleRun'),
           ),
         );
       });
@@ -1520,6 +1574,7 @@ void main() {
               stderr: logger.err,
               bundleCount: any(named: 'bundleCount'),
               packageConcurrency: any(named: 'packageConcurrency'),
+              singleRun: any(named: 'singleRun'),
             ),
           ).called(1);
         },

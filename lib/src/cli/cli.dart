@@ -24,6 +24,7 @@ part 'test_cli_runner.dart';
 part 'test_event_reporter.dart';
 part 'test_reporter.dart';
 part 'test_run_recorder.dart';
+part 'workspace_single_run.dart';
 
 const R Function<R>(
   R Function(), {

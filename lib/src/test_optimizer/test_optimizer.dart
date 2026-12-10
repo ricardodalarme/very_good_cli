@@ -26,6 +26,10 @@ const testOptimizerFileName = '.test_optimizer.dart';
 /// Matches the name of any generated bundle.
 final testOptimizerBundlePattern = RegExp(r'\.test_optimizer(_\d+)?\.dart');
 
+/// Matches the name of a bundle that runs the tests of several packages of a
+/// workspace, in a group named after each package's `test` directory.
+final workspaceBundlePattern = RegExp(r'\.workspace_optimizer_\d+\.dart');
+
 /// The name of the [index]th (1-based) of [count] bundles.
 String testOptimizerBundleName(int index, {required int count}) =>
     count == 1 ? testOptimizerFileName : '.test_optimizer_$index.dart';
@@ -281,6 +285,14 @@ class const TestOptimization._(
   }) {
     if (groupName == null || groupName.isEmpty) {
       return (path: suitePath, name: testName);
+    }
+    if (suitePath.contains(workspaceBundlePattern)) {
+      final rest = testName.replaceFirst(groupName, '').trim();
+      final file = RegExp(r'^\S+?\.dart').stringMatch(rest) ?? '';
+      return (
+        path: p.join(groupName, file),
+        name: rest.substring(file.length).trim(),
+      );
     }
     if (!suitePath.contains(testOptimizerBundlePattern)) {
       return (path: suitePath, name: testName);

@@ -171,8 +171,10 @@ class Flutter {
     int bundleCount = 1,
     TestReporter reporter = TestReporter.compact,
     int packageConcurrency = 1,
+    bool singleRun = false,
   }) {
     return TestCLIRunner.test(
+      singleRun: singleRun,
       logger: logger,
       testType: TestRunType.flutter,
       cwd: cwd,

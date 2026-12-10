@@ -204,6 +204,7 @@ This command should be run from the root of your ${testType.projectKind} project
     bool checkIgnore = false,
     TestReporter reporter = TestReporter.compact,
     int packageConcurrency = 1,
+    bool singleRun = false,
     @visibleForTesting VeryGoodTestRunner? overrideTestRunner,
   }) async {
     final initialCwd = _absolutePath(cwd);
@@ -261,6 +262,23 @@ This command should be run from the root of your ${testType.projectKind} project
     final directories = [
       for (final package in packages) _absolutePath(package),
     ];
+
+    if (singleRun && workspace && testType == TestRunType.flutter) {
+      return await _testWorkspaceAtOnce(
+        root: initialCwd,
+        packages: directories,
+        logger: logger,
+        testRunner: testRunner,
+        optimizer: optimizer,
+        collectCoverage: collectCoverage,
+        randomSeed: randomSeed,
+        forceAnsi: forceAnsi,
+        arguments: arguments,
+        stdout: stdout,
+        stderr: stderr,
+        reporter: reporter,
+      );
+    }
 
     return await _runConcurrently(
       directories,

@@ -301,6 +301,7 @@ typedef FlutterTestCommand = Future<List<int>> Function({
   int bundleCount,
   TestReporter reporter,
   int packageConcurrency,
+  bool singleRun,
 });
 
 /// {@template test_command}
@@ -346,6 +347,13 @@ class TestCommand({
         help:
             'The number of packages tested at the same time, with '
             '--workspace or --recursive.',
+      )
+      ..addFlag(
+        'experimental-single-run',
+        negatable: false,
+        help:
+            'Run the tests of every package with a single `flutter test` from '
+            'the workspace root, with --workspace.',
       )
       ..addMultiOption(
         'ignore',
@@ -616,6 +624,7 @@ class TestCommand({
         bundleCount: int.tryParse(options.concurrency) ?? 1,
         reporter: reporter,
         packageConcurrency: packageConcurrency,
+        singleRun: _argResults['experimental-single-run'] as bool,
         arguments: options._runnerArguments,
       ),
       logger: _logger,

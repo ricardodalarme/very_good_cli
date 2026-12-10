@@ -217,11 +217,10 @@ This command should be run from the root of your ${testType.projectKind} project
     bool checkIgnore = false,
     TestReporter reporter = TestReporter.compact,
     int packageConcurrency = 1,
+    List<String>? dartArguments,
     @visibleForTesting VeryGoodTestRunner? overrideTestRunner,
   }) async {
     final initialCwd = _absolutePath(cwd);
-
-    final testRunner = overrideTestRunner ?? testType.runner;
 
     final coverageOptions = CoverageOptions(
       collect: collectCoverage,
@@ -237,21 +236,28 @@ This command should be run from the root of your ${testType.projectKind} project
       String cwd, {
       void Function(String)? out,
       void Function(String)? err,
-    }) => _testPackage(
-      cwd: cwd,
-      initialCwd: initialCwd,
-      logger: logger,
-      testType: testType,
-      testRunner: testRunner,
-      optimizer: optimizer,
-      coverageReport: testType.coverageReportOf(cwd, options: coverageOptions),
-      randomSeed: randomSeed,
-      forceAnsi: forceAnsi,
-      arguments: arguments,
-      stdout: out ?? stdout,
-      stderr: err ?? stderr,
-      reporter: reporter,
-    );
+    }) {
+      final runsWithDart = dartArguments != null && !_dependsOnFlutter(cwd);
+      final packageType = runsWithDart ? TestRunType.dart : testType;
+      return _testPackage(
+        cwd: cwd,
+        initialCwd: initialCwd,
+        logger: logger,
+        testType: packageType,
+        testRunner: overrideTestRunner ?? packageType.runner,
+        optimizer: optimizer,
+        coverageReport: packageType.coverageReportOf(
+          cwd,
+          options: coverageOptions,
+        ),
+        randomSeed: randomSeed,
+        forceAnsi: forceAnsi,
+        arguments: runsWithDart ? dartArguments : arguments,
+        stdout: out ?? stdout,
+        stderr: err ?? stderr,
+        reporter: reporter,
+      );
+    }
 
     if (!workspace && !recursive) {
       return await _runCommand<int>(
@@ -305,6 +311,26 @@ This command should be run from the root of your ${testType.projectKind} project
             }
           },
     );
+  }
+
+  /// Whether the package rooted at [packageRoot] depends on the Flutter SDK,
+  /// which a pubspec that can't be read is assumed to.
+  static bool _dependsOnFlutter(String packageRoot) {
+    try {
+      final pubspec = Pubspec.parse(
+        File(p.join(packageRoot, 'pubspec.yaml')).readAsStringSync(),
+        lenient: true,
+      );
+      return [
+        ...pubspec.dependencies.values,
+        ...pubspec.devDependencies.values,
+      ].any(
+        (dependency) =>
+            dependency is SdkDependency && dependency.sdk == 'flutter',
+      );
+    } on Exception {
+      return true;
+    }
   }
 
   /// Runs the tests of the single package rooted at [cwd].

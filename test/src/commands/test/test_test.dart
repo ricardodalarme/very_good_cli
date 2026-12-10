@@ -96,6 +96,7 @@ abstract class FlutterTestCommand {
     int bundleCount,
     TestReporter reporter,
     int packageConcurrency,
+    List<String>? dartArguments,
   });
 }
 
@@ -157,6 +158,7 @@ void main() {
           bundleCount: any(named: 'bundleCount'),
           reporter: any(named: 'reporter'),
           packageConcurrency: any(named: 'packageConcurrency'),
+          dartArguments: any(named: 'dartArguments'),
         ),
       ).thenAnswer((_) async => [0]);
       when<dynamic>(() => argResults['concurrency']).thenReturn(concurrency);
@@ -253,6 +255,7 @@ void main() {
           stderr: logger.err,
           bundleCount: any(named: 'bundleCount'),
           packageConcurrency: any(named: 'packageConcurrency'),
+          dartArguments: any(named: 'dartArguments'),
         ),
       ).called(1);
     });
@@ -284,6 +287,7 @@ void main() {
           reportOn: any(named: 'reportOn'),
           bundleCount: any(named: 'bundleCount'),
           packageConcurrency: any(named: 'packageConcurrency'),
+          dartArguments: any(named: 'dartArguments'),
         ),
       );
     });
@@ -308,6 +312,7 @@ void main() {
             stderr: any(named: 'stderr'),
             bundleCount: any(named: 'bundleCount'),
             packageConcurrency: any(named: 'packageConcurrency'),
+            dartArguments: any(named: 'dartArguments'),
           ),
         ).thenAnswer(
           (_) async => [ExitCode.success.code, ExitCode.unavailable.code],
@@ -336,6 +341,7 @@ void main() {
             stderr: any(named: 'stderr'),
             bundleCount: any(named: 'bundleCount'),
             packageConcurrency: any(named: 'packageConcurrency'),
+            dartArguments: any(named: 'dartArguments'),
           ),
         ).thenThrow(exception);
         final result = await testCommand.run();
@@ -350,6 +356,7 @@ void main() {
             stderr: logger.err,
             bundleCount: any(named: 'bundleCount'),
             packageConcurrency: any(named: 'packageConcurrency'),
+            dartArguments: any(named: 'dartArguments'),
           ),
         ).called(1);
         verify(() => logger.err('$exception')).called(1);
@@ -377,6 +384,7 @@ void main() {
               stderr: any(named: 'stderr'),
               bundleCount: any(named: 'bundleCount'),
               packageConcurrency: any(named: 'packageConcurrency'),
+              dartArguments: any(named: 'dartArguments'),
             ),
           ).thenThrow(exception);
 
@@ -404,6 +412,7 @@ void main() {
             stderr: logger.err,
             bundleCount: any(named: 'bundleCount'),
             packageConcurrency: any(named: 'packageConcurrency'),
+            dartArguments: any(named: 'dartArguments'),
           ),
         ).called(1);
       });
@@ -426,6 +435,7 @@ void main() {
             stderr: logger.err,
             bundleCount: any(named: 'bundleCount'),
             packageConcurrency: any(named: 'packageConcurrency'),
+            dartArguments: any(named: 'dartArguments'),
           ),
         ).called(1);
       });
@@ -443,6 +453,7 @@ void main() {
             stdout: logger.write,
             stderr: logger.err,
             packageConcurrency: 1,
+            dartArguments: any(named: 'dartArguments'),
             bundleCount: any(named: 'bundleCount'),
           ),
         ).called(1);
@@ -461,6 +472,7 @@ void main() {
             stdout: logger.write,
             stderr: logger.err,
             packageConcurrency: 3,
+            dartArguments: any(named: 'dartArguments'),
             bundleCount: any(named: 'bundleCount'),
             reporter: any(named: 'reporter'),
           ),
@@ -511,6 +523,7 @@ void main() {
             stderr: logger.err,
             bundleCount: any(named: 'bundleCount'),
             packageConcurrency: any(named: 'packageConcurrency'),
+            dartArguments: any(named: 'dartArguments'),
           ),
         ).called(1);
       });
@@ -529,6 +542,7 @@ void main() {
             stderr: logger.err,
             bundleCount: any(named: 'bundleCount'),
             packageConcurrency: any(named: 'packageConcurrency'),
+            dartArguments: any(named: 'dartArguments'),
           ),
         ).called(1);
       });
@@ -546,6 +560,7 @@ void main() {
             stderr: logger.err,
             bundleCount: any(named: 'bundleCount'),
             packageConcurrency: any(named: 'packageConcurrency'),
+            dartArguments: any(named: 'dartArguments'),
           ),
         ).called(1);
       });
@@ -563,6 +578,7 @@ void main() {
             stderr: logger.err,
             bundleCount: any(named: 'bundleCount'),
             packageConcurrency: any(named: 'packageConcurrency'),
+            dartArguments: any(named: 'dartArguments'),
           ),
         ).called(1);
       });
@@ -581,6 +597,7 @@ void main() {
             stderr: logger.err,
             bundleCount: any(named: 'bundleCount'),
             packageConcurrency: any(named: 'packageConcurrency'),
+            dartArguments: any(named: 'dartArguments'),
           ),
         ).called(1);
       });
@@ -603,6 +620,7 @@ void main() {
             stderr: logger.err,
             bundleCount: any(named: 'bundleCount'),
             packageConcurrency: any(named: 'packageConcurrency'),
+            dartArguments: any(named: 'dartArguments'),
           ),
         ).called(1);
       });
@@ -625,6 +643,7 @@ void main() {
             stderr: logger.err,
             bundleCount: any(named: 'bundleCount'),
             packageConcurrency: any(named: 'packageConcurrency'),
+            dartArguments: any(named: 'dartArguments'),
           ),
         ).called(1);
       });
@@ -647,6 +666,7 @@ void main() {
             stderr: logger.err,
             bundleCount: any(named: 'bundleCount'),
             packageConcurrency: any(named: 'packageConcurrency'),
+            dartArguments: any(named: 'dartArguments'),
           ),
         ).called(1);
       });
@@ -669,6 +689,7 @@ void main() {
               stderr: logger.err,
               bundleCount: any(named: 'bundleCount'),
               packageConcurrency: any(named: 'packageConcurrency'),
+              dartArguments: any(named: 'dartArguments'),
             ),
           ).called(1);
         },
@@ -693,6 +714,7 @@ void main() {
               stderr: logger.err,
               bundleCount: any(named: 'bundleCount'),
               packageConcurrency: any(named: 'packageConcurrency'),
+              dartArguments: any(named: 'dartArguments'),
             ),
           ).called(1);
         },
@@ -712,6 +734,7 @@ void main() {
             stderr: logger.err,
             bundleCount: any(named: 'bundleCount'),
             packageConcurrency: any(named: 'packageConcurrency'),
+            dartArguments: any(named: 'dartArguments'),
           ),
         ).called(1);
       });
@@ -730,6 +753,7 @@ void main() {
             stderr: logger.err,
             bundleCount: any(named: 'bundleCount'),
             packageConcurrency: any(named: 'packageConcurrency'),
+            dartArguments: any(named: 'dartArguments'),
           ),
         ).called(1);
       });
@@ -753,6 +777,7 @@ void main() {
             stderr: logger.err,
             bundleCount: any(named: 'bundleCount'),
             packageConcurrency: any(named: 'packageConcurrency'),
+            dartArguments: any(named: 'dartArguments'),
           ),
         ).called(1);
       });
@@ -776,6 +801,7 @@ void main() {
             stderr: logger.err,
             bundleCount: any(named: 'bundleCount'),
             packageConcurrency: any(named: 'packageConcurrency'),
+            dartArguments: any(named: 'dartArguments'),
           ),
         ).called(1);
       });
@@ -795,6 +821,7 @@ void main() {
             forceAnsi: true,
             bundleCount: any(named: 'bundleCount'),
             packageConcurrency: any(named: 'packageConcurrency'),
+            dartArguments: any(named: 'dartArguments'),
           ),
         ).called(1);
       });
@@ -819,6 +846,7 @@ void main() {
               stderr: logger.err,
               bundleCount: any(named: 'bundleCount'),
               packageConcurrency: any(named: 'packageConcurrency'),
+              dartArguments: any(named: 'dartArguments'),
             ),
           ).called(1);
         },
@@ -856,6 +884,7 @@ void main() {
             stderr: logger.err,
             bundleCount: any(named: 'bundleCount'),
             packageConcurrency: any(named: 'packageConcurrency'),
+            dartArguments: any(named: 'dartArguments'),
           ),
         ).called(1);
       });
@@ -881,6 +910,7 @@ void main() {
               stderr: logger.err,
               bundleCount: any(named: 'bundleCount'),
               packageConcurrency: any(named: 'packageConcurrency'),
+              dartArguments: any(named: 'dartArguments'),
             ),
           ).called(1);
         },
@@ -900,6 +930,7 @@ void main() {
             stderr: logger.err,
             bundleCount: any(named: 'bundleCount'),
             packageConcurrency: any(named: 'packageConcurrency'),
+            dartArguments: any(named: 'dartArguments'),
           ),
         ).called(1);
       });
@@ -918,6 +949,7 @@ void main() {
             stderr: logger.err,
             bundleCount: any(named: 'bundleCount'),
             packageConcurrency: any(named: 'packageConcurrency'),
+            dartArguments: any(named: 'dartArguments'),
           ),
         ).called(1);
       });
@@ -936,6 +968,7 @@ void main() {
             stderr: logger.err,
             bundleCount: any(named: 'bundleCount'),
             packageConcurrency: any(named: 'packageConcurrency'),
+            dartArguments: any(named: 'dartArguments'),
           ),
         ).called(1);
       });
@@ -960,6 +993,7 @@ void main() {
               stderr: logger.err,
               bundleCount: any(named: 'bundleCount'),
               packageConcurrency: any(named: 'packageConcurrency'),
+              dartArguments: any(named: 'dartArguments'),
             ),
           ).called(1);
         },
@@ -982,6 +1016,7 @@ void main() {
             stderr: logger.err,
             bundleCount: any(named: 'bundleCount'),
             packageConcurrency: any(named: 'packageConcurrency'),
+            dartArguments: any(named: 'dartArguments'),
           ),
         ).called(1);
       });
@@ -1003,6 +1038,7 @@ void main() {
             stderr: logger.err,
             bundleCount: any(named: 'bundleCount'),
             packageConcurrency: any(named: 'packageConcurrency'),
+            dartArguments: any(named: 'dartArguments'),
           ),
         ).called(1);
       });
@@ -1025,6 +1061,7 @@ void main() {
               stderr: logger.err,
               bundleCount: any(named: 'bundleCount'),
               packageConcurrency: any(named: 'packageConcurrency'),
+              dartArguments: any(named: 'dartArguments'),
             ),
           ).called(1);
         },
@@ -1052,6 +1089,7 @@ void main() {
             stderr: any(named: 'stderr'),
             bundleCount: any(named: 'bundleCount'),
             packageConcurrency: any(named: 'packageConcurrency'),
+            dartArguments: any(named: 'dartArguments'),
           ),
         ).thenThrow(exception);
         final result = await testCommand.run();
@@ -1068,6 +1106,7 @@ void main() {
             stderr: logger.err,
             bundleCount: any(named: 'bundleCount'),
             packageConcurrency: any(named: 'packageConcurrency'),
+            dartArguments: any(named: 'dartArguments'),
           ),
         ).called(1);
         verify(
@@ -1105,6 +1144,7 @@ void main() {
             stderr: any(named: 'stderr'),
             bundleCount: any(named: 'bundleCount'),
             packageConcurrency: any(named: 'packageConcurrency'),
+            dartArguments: any(named: 'dartArguments'),
           ),
         ).thenThrow(exception);
         final result = await testCommand.run();
@@ -1144,6 +1184,7 @@ void main() {
               stderr: any(named: 'stderr'),
               bundleCount: any(named: 'bundleCount'),
               packageConcurrency: any(named: 'packageConcurrency'),
+              dartArguments: any(named: 'dartArguments'),
             ),
           ).thenThrow(exception);
           final result = await testCommand.run();
@@ -1160,6 +1201,7 @@ void main() {
               stderr: logger.err,
               bundleCount: any(named: 'bundleCount'),
               packageConcurrency: any(named: 'packageConcurrency'),
+              dartArguments: any(named: 'dartArguments'),
             ),
           ).called(1);
           verify(
@@ -1190,6 +1232,7 @@ void main() {
               stderr: logger.err,
               bundleCount: any(named: 'bundleCount'),
               packageConcurrency: any(named: 'packageConcurrency'),
+              dartArguments: any(named: 'dartArguments'),
             ),
           ).called(1);
         },
@@ -1214,6 +1257,7 @@ void main() {
             stderr: logger.err,
             bundleCount: any(named: 'bundleCount'),
             packageConcurrency: any(named: 'packageConcurrency'),
+            dartArguments: any(named: 'dartArguments'),
           ),
         ).called(1);
       });
@@ -1236,6 +1280,7 @@ void main() {
               stderr: logger.err,
               bundleCount: any(named: 'bundleCount'),
               packageConcurrency: any(named: 'packageConcurrency'),
+              dartArguments: any(named: 'dartArguments'),
             ),
           ).called(1);
         },
@@ -1262,6 +1307,7 @@ void main() {
               reportOn: ['routes'],
               bundleCount: any(named: 'bundleCount'),
               packageConcurrency: any(named: 'packageConcurrency'),
+              dartArguments: any(named: 'dartArguments'),
             ),
           ).called(1);
         },
@@ -1288,6 +1334,7 @@ void main() {
               reportOn: ['lib', 'test'],
               bundleCount: any(named: 'bundleCount'),
               packageConcurrency: any(named: 'packageConcurrency'),
+              dartArguments: any(named: 'dartArguments'),
             ),
           ).called(1);
         },
@@ -1314,6 +1361,7 @@ void main() {
               reportOn: ['lib', 'test'],
               bundleCount: any(named: 'bundleCount'),
               packageConcurrency: any(named: 'packageConcurrency'),
+              dartArguments: any(named: 'dartArguments'),
             ),
           ).called(1);
         },
@@ -1344,6 +1392,7 @@ void main() {
             stderr: logger.err,
             bundleCount: any(named: 'bundleCount'),
             packageConcurrency: any(named: 'packageConcurrency'),
+            dartArguments: any(named: 'dartArguments'),
           ),
         ).called(1);
       });
@@ -1362,6 +1411,7 @@ void main() {
             stderr: logger.err,
             bundleCount: any(named: 'bundleCount'),
             packageConcurrency: any(named: 'packageConcurrency'),
+            dartArguments: any(named: 'dartArguments'),
           ),
         ).called(1);
       });
@@ -1384,6 +1434,7 @@ void main() {
             totalShards: any(named: 'totalShards'),
             bundleCount: any(named: 'bundleCount'),
             packageConcurrency: any(named: 'packageConcurrency'),
+            dartArguments: any(named: 'dartArguments'),
           ),
         );
       });
@@ -1520,6 +1571,7 @@ void main() {
               stderr: logger.err,
               bundleCount: any(named: 'bundleCount'),
               packageConcurrency: any(named: 'packageConcurrency'),
+              dartArguments: any(named: 'dartArguments'),
             ),
           ).called(1);
         },

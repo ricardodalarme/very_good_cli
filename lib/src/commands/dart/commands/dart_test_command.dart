@@ -528,7 +528,10 @@ class DartTestCommand({
         checkIgnore: options.checkIgnore,
         shardIndex: int.tryParse(options.shardIndex ?? ''),
         totalShards: int.tryParse(options.totalShards ?? ''),
-        bundleCount: int.tryParse(options.concurrency) ?? 1,
+        bundleCount: TestCLIRunner.bundleCountOf(
+          concurrency: options.concurrency,
+          packageConcurrency: packageConcurrency,
+        ),
         reporter: reporter,
         packageConcurrency: packageConcurrency,
       ),

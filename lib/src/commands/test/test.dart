@@ -613,7 +613,10 @@ class TestCommand({
         reportOn: options.reportOn.isEmpty ? null : options.reportOn,
         shardIndex: int.tryParse(options.shardIndex ?? ''),
         totalShards: int.tryParse(options.totalShards ?? ''),
-        bundleCount: int.tryParse(options.concurrency) ?? 1,
+        bundleCount: TestCLIRunner.bundleCountOf(
+          concurrency: options.concurrency,
+          packageConcurrency: packageConcurrency,
+        ),
         reporter: reporter,
         packageConcurrency: packageConcurrency,
         arguments: options._runnerArguments,

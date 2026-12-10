@@ -180,6 +180,17 @@ This command should be run from the root of your ${testType.projectKind} project
     return null;
   }
 
+  /// The number of bundles each package splits its tests into, for a run
+  /// with [concurrency] (`-j`) that tests [packageConcurrency] packages at the
+  /// same time.
+  ///
+  /// Each bundle is a test process, so packages tested at the same time
+  /// share the bundles: about [concurrency] test processes run in total.
+  static int bundleCountOf({
+    required String concurrency,
+    required int packageConcurrency,
+  }) => max(1, (int.tryParse(concurrency) ?? 1) ~/ packageConcurrency);
+
   /// Run tests (`flutter test`).
   /// Returns a list of exit codes for each test process.
   static Future<List<int>> test({

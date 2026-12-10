@@ -4,6 +4,7 @@ import 'package:glob/glob.dart';
 import 'package:lcov_parser/lcov_parser.dart';
 import 'package:meta/meta.dart';
 import 'package:path/path.dart' as p;
+import 'package:pubspec_parse/pubspec_parse.dart';
 import 'package:universal_io/io.dart';
 
 part 'coverage_metrics.dart';

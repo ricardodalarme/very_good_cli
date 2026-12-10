@@ -5,6 +5,7 @@ analyzer:
     - "**/version.dart"
     - "bricks/**/__brick__"
     - build/**
+    - third_party/**
     - android/**
     - ios/**
     - web/**

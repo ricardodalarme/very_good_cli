@@ -47,3 +47,9 @@ dev_dependencies:
 
 executables:
   very_good:
+
+dependency_overrides:
+  # Fixes events lost across stdout chunks; remove once very_good_test_runner
+  # ships the fix.
+  very_good_test_runner:
+    path: third_party/very_good_test_runner

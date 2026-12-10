@@ -263,6 +263,30 @@ class FlutterTestOptions._({
     ...rest,
   ];
 
+  /// The arguments forwarded to `dart test` for the packages that don't
+  /// depend on Flutter, or `null` when an option only `flutter test` has is
+  /// used, so that every package runs with `flutter test`.
+  List<String>? get _dartRunnerArguments {
+    final flutterOnly =
+        updateGoldens ||
+        flavor != null ||
+        platform != null ||
+        _dartDefineArguments.isNotEmpty ||
+        rest.any((argument) => argument.startsWith('-'));
+    if (flutterOnly) return null;
+    return [
+      if (excludeTags != null) ...['-x', excludeTags!],
+      if (tags != null) ...['-t', tags!],
+      if (failFast) '--fail-fast',
+      if (runSkipped) '--run-skipped',
+      '-j',
+      concurrency,
+      if (timeout != null) '--timeout=${timeout!.inSeconds}s',
+      if (fileReporter != null) '--file-reporter=$fileReporter',
+      ...rest,
+    ];
+  }
+
   /// The `--dart-define` and `--dart-define-from-file` arguments.
   List<String> get _dartDefineArguments => [
     for (final value in dartDefine ?? const <String>[]) '--dart-define=$value',
@@ -301,6 +325,7 @@ typedef FlutterTestCommand = Future<List<int>> Function({
   int bundleCount,
   TestReporter reporter,
   int packageConcurrency,
+  List<String>? dartArguments,
 });
 
 /// {@template test_command}
@@ -617,6 +642,7 @@ class TestCommand({
         reporter: reporter,
         packageConcurrency: packageConcurrency,
         arguments: options._runnerArguments,
+        dartArguments: options._dartRunnerArguments,
       ),
       logger: _logger,
     );

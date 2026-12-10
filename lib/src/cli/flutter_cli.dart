@@ -171,10 +171,12 @@ class Flutter {
     int bundleCount = 1,
     TestReporter reporter = TestReporter.compact,
     int packageConcurrency = 1,
+    List<String>? dartArguments,
   }) {
     return TestCLIRunner.test(
       logger: logger,
       testType: TestRunType.flutter,
+      dartArguments: dartArguments,
       cwd: cwd,
       recursive: recursive,
       workspace: workspace,

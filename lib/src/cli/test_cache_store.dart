@@ -43,8 +43,8 @@ class const TestCacheStore(
   }
 
   /// Keeps the compiled tests the package at [packageRoot] wrote last in the
-  /// store when they are larger than the store's, and marks them as used
-  /// last. Deletes the [seeded] copy if the package didn't use it.
+  /// store, unless it has some for the same options already, and marks them as
+  /// used last. Deletes the [seeded] copy if the package didn't use it.
   Future<void> keep(
     String packageRoot,
     TestRunType testType, {
@@ -61,7 +61,7 @@ class const TestCacheStore(
     if (written == null) return;
 
     final kept = File(p.join(path, testType.name, p.basename(written.path)));
-    if (kept.existsSync() && kept.lengthSync() >= written.lengthSync()) {
+    if (kept.existsSync()) {
       kept.setLastModifiedSync(DateTime.now());
       return;
     }

@@ -193,6 +193,30 @@ final class const DartCoverageReport({
   @override
   String get _collectArgument => '--coverage=coverage';
 
+  /// Limits the coverage collected to the libraries of the package, unless
+  /// it reports on files outside `lib`: the filter only matches `package:`
+  /// libraries. Without it, coverage is collected for every dependency too.
+  @override
+  List<String> get collectArguments => [
+    ...super.collectArguments,
+    if (options.collect)
+      if (_scopedPackage case final package?)
+        '--coverage-package=^${RegExp.escape(package)}\$',
+  ];
+
+  String? get _scopedPackage {
+    final reportsOnLib = options.reportOn.every(
+      (path) => p.equals(path, 'lib') || p.isWithin('lib', path),
+    );
+    final pubspec = File(p.join(packageRoot, 'pubspec.yaml'));
+    if (!reportsOnLib || !pubspec.existsSync()) return null;
+    try {
+      return Pubspec.parse(pubspec.readAsStringSync(), lenient: true).name;
+    } on Exception {
+      return null;
+    }
+  }
+
   Directory get _coverageDirectory =>
       Directory(p.join(packageRoot, 'coverage'));
 

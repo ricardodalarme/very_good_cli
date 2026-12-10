@@ -26,6 +26,19 @@ enum TestRunType(
     TestRunType.dart => dartTest,
   };
 
+  /// The directory the runner keeps the compiled tests of the package at
+  /// [packageRoot] in.
+  String testCacheOf(String packageRoot) => switch (this) {
+    TestRunType.flutter => p.join(packageRoot, 'build', 'test_cache', 'build'),
+    TestRunType.dart => p.join(packageRoot, '.dart_tool', 'test'),
+  };
+
+  /// Whether the file named [name] holds tests compiled by the runner.
+  bool isTestCache(String name) => switch (this) {
+    TestRunType.flutter => name.endsWith('.cache.dill.track.dill'),
+    TestRunType.dart => name.startsWith('incremental_kernel'),
+  };
+
   /// The [CoverageReport] of a run of the tests of the package at
   /// [packageRoot].
   CoverageReport coverageReportOf(
@@ -262,12 +275,35 @@ This command should be run from the root of your ${testType.projectKind} project
       for (final package in packages) _absolutePath(package),
     ];
 
+    if (!workspace) {
+      return await _runConcurrently(
+        directories,
+        limit: packageConcurrency,
+        stdout: stdout,
+        stderr: stderr,
+        cmd: testPackage,
+      );
+    }
+
+    final testCache = TestCacheStore.ofWorkspace(initialCwd);
     return await _runConcurrently(
       directories,
       limit: packageConcurrency,
       stdout: stdout,
       stderr: stderr,
-      cmd: testPackage,
+      cmd:
+          (
+            package, {
+            void Function(String)? out,
+            void Function(String)? err,
+          }) async {
+            await testCache.seed(package, testType);
+            try {
+              return await testPackage(package, out: out, err: err);
+            } finally {
+              await testCache.keep(package, testType);
+            }
+          },
     );
   }
 
